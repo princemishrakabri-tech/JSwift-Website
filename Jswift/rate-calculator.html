@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rate Calculator | JSwift Express</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+tailwind.config={
+theme:{
+extend:{
+colors:{
+jswRed:'#d93025',
+jswBlue:'#004B87'
+}
+}
+}
+}
+</script>
+
+</head>
+
+<body class="bg-gray-100 font-sans">
+
+<!-- HEADER -->
+<nav class="bg-white shadow sticky top-0">
+<div class="container mx-auto px-6 py-4 flex justify-between">
+
+<a href="index.html">
+<img src="image/Logo.jpeg" class="h-12">
+</a>
+
+<a href="rate-chart.html"
+class="bg-jswBlue text-white px-4 py-2 rounded">
+View Rate Chart
+</a>
+
+</div>
+</nav>
+
+<!-- TITLE -->
+<section class="bg-jswBlue text-white text-center py-10">
+<h1 class="text-4xl font-bold">Rate Calculator</h1>
+<p>Calculate shipment cost instantly</p>
+</section>
+
+<!-- CALCULATOR -->
+<section class="container mx-auto px-6 py-12">
+
+<div class="bg-white shadow-xl rounded p-8 max-w-3xl mx-auto">
+
+<!-- PINCODES -->
+<div class="grid md:grid-cols-2 gap-6">
+
+<div>
+<label>From Pincode</label>
+<input id="fromPin"
+class="border p-3 w-full rounded"
+placeholder="Enter From PIN">
+<p id="fromCity" class="text-sm text-gray-500"></p>
+</div>
+
+<div>
+<label>To Pincode</label>
+<input id="toPin"
+onblur="fetchLocation()"
+class="border p-3 w-full rounded"
+placeholder="Enter To PIN">
+<p id="toCity" class="text-sm text-gray-500"></p>
+</div>
+
+</div>
+
+<!-- WEIGHT -->
+<div class="mt-6">
+<label>Weight (KG)</label>
+<input id="weight"
+type="number"
+class="border p-3 w-full rounded"
+placeholder="Enter Weight">
+</div>
+
+<!-- BUTTON -->
+<button onclick="calculateRate()"
+class="bg-jswRed text-white w-full py-3 mt-6 rounded font-bold">
+Calculate Rate
+</button>
+
+<!-- RESULT -->
+<div id="result"
+class="mt-6 text-center text-xl font-bold text-jswBlue">
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+/* FETCH CITY + STATE */
+async function fetchLocation(){
+
+let pin=document.getElementById("toPin").value;
+
+if(pin.length!==6) return;
+
+let res=await fetch(
+`https://api.postalpincode.in/pincode/${pin}`
+);
+
+let data=await res.json();
+
+if(data[0].Status==="Success"){
+
+let office=data[0].PostOffice[0];
+
+document.getElementById("toCity")
+.innerHTML=
+office.District+", "+office.State;
+
+window.toState=office.State;
+
+}
+else{
+alert("Invalid Pincode");
+}
+
+}
+
+
+/* RATE LOGIC */
+function calculateRate(){
+
+let weight=parseFloat(
+document.getElementById("weight").value
+);
+
+if(!window.toState){
+alert("Enter valid destination pincode");
+return;
+}
+
+let rate=0;
+
+/* STATE CHECK */
+if(window.toState==="Gujarat"){
+rate=30;
+}
+else if(window.toState==="Maharashtra"){
+rate=40;
+}
+else{
+rate=50;
+}
+
+/* WEIGHT MULTIPLIER */
+if(weight<=0.25) rate+=0;
+else if(weight<=0.5) rate+=10;
+else if(weight<=1) rate+=20;
+else rate=rate*weight;
+
+
+/* SHOW RESULT */
+document.getElementById("result")
+.innerHTML=
+"Estimated Shipping Cost: ₹ "+rate;
+
+}
+
+</script>
+
+</body>
+</html>

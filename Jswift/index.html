@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>JSwift Express | Logistics Solutions</title>
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<script>
+tailwind.config={
+theme:{
+extend:{
+colors:{
+jswRed:'#d93025',
+jswBlue:'#004B87',
+jswYellow:'#FFCC00'
+},
+fontFamily:{
+sans:['Roboto','sans-serif']
+}
+}
+}
+}
+</script>
+
+<style>
+
+.hero-video{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-1;
+}
+
+.overlay{
+background:rgba(0,75,135,0.65);
+position:absolute;
+width:100%;
+height:100%;
+top:0;
+left:0;
+z-index:-1;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+</style>
+</head>
+
+<body class="font-sans">
+
+<!-- TOP BAR -->
+<div class="bg-jswBlue text-white text-xs py-2 px-6 flex justify-between">
+<span>
+<i class="fas fa-map-marker-alt"></i>
+India | English
+</span>
+
+<div class="space-x-4">
+<a href="#about">Help Center</a>
+<a href="https://maps.app.goo.gl/owNf1xe2Hd5KbQen9">Find Location</a>
+<a href="#">Join Us</a>
+</div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar"
+class="fixed w-full z-50 transition duration-500">
+
+<div class="container mx-auto px-6 py-4 flex justify-between items-center">
+
+<a href="index.html">
+<img src="image/Logo.jpeg" class="h-14">
+</a>
+
+<div class="hidden md:flex space-x-8 text-white font-medium">
+
+<a href="index.html">Home</a>
+<a href="rate-calculator.html">Rate Calculator</a>
+<a href="rate-chart.html">Rate Chart</a>
+<a href="#about">About Us</a>
+
+</div>
+
+<a href="quote.html"
+class="bg-jswRed px-5 py-2 rounded text-white shadow">
+Get Quote
+</a>
+
+</div>
+</nav>
+
+<!-- HERO VIDEO -->
+<header class="relative h-screen flex items-center text-white">
+
+<video autoplay muted loop class="hero-video">
+<source src="image/bg.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div class="container mx-auto px-6">
+
+<h1 class="text-5xl md:text-7xl font-bold mb-6">
+Excellence. Simply Delivered.
+</h1>
+
+<p class="text-xl mb-8">
+Reliable logistics & courier services worldwide.
+</p>
+
+<div class="space-x-4">
+
+<a href="quote.html"
+class="bg-jswRed px-8 py-3 rounded font-bold shadow-lg">
+Get a Quote
+</a>
+
+<a href="rate-calculator.html"
+class="bg-white text-jswBlue px-8 py-3 rounded font-bold">
+Calculate Rate
+</a>
+
+</div>
+
+</div>
+</header>
+
+<!-- SERVICES -->
+<section class="py-16 container mx-auto px-6">
+
+<h2 class="text-3xl font-bold text-center mb-10">
+Our Logistics Solutions
+</h2>
+
+<div class="grid md:grid-cols-3 gap-8">
+
+<div class="p-6 shadow hover:shadow-xl rounded">
+<i class="fas fa-plane text-4xl text-jswRed mb-4"></i>
+<h3 class="font-bold text-xl">International Express</h3>
+<p>Fast worldwide delivery solutions.</p>
+</div>
+
+<div class="p-6 shadow hover:shadow-xl rounded">
+<i class="fas fa-truck text-4xl text-jswRed mb-4"></i>
+<h3 class="font-bold text-xl">Domestic Delivery</h3>
+<p>Reliable door-to-door shipping.</p>
+</div>
+
+<div class="p-6 shadow hover:shadow-xl rounded">
+<i class="fas fa-warehouse text-4xl text-jswRed mb-4"></i>
+<h3 class="font-bold text-xl">Supply Chain</h3>
+<p>Complete logistics management.</p>
+</div>
+
+</div>
+</section>
+
+<!-- ABOUT US -->
+<section id="about" class="bg-jswBlue text-white py-16">
+
+<div class="container mx-auto px-6 grid md:grid-cols-2 gap-10">
+
+<div>
+<h2 class="text-3xl font-bold mb-6">
+About JSwift Express
+</h2>
+
+<p class="opacity-90 mb-6">
+We combine global infrastructure with local expertise
+to deliver shipments safely and on time.
+</p>
+
+<p>
+Ground 2, Anand Vihar Co-Op Society, Road, near Radha Madhav Textile Market, Dhruv Park Society, Godadara, Devadh, Surat, Gujarat 395010
+</p>
+
+<p class="mt-4">
+📞 +91 9428338696  
+📞 +91 9334264694
+</p>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-white text-center py-6">
+© 2026 JSwift Express | All Rights Reserved
+</footer>
+
+<!-- FLOATING BUTTON -->
+<a href="quote.html"
+class="fixed bottom-6 right-6 bg-jswRed text-white px-6 py-3 rounded-full shadow-xl">
+Get Quote
+</a>
+
+<!-- NAV SCROLL EFFECT -->
+<script>
+window.addEventListener("scroll",function(){
+
+let nav=document.getElementById("navbar");
+
+if(window.scrollY>80){
+nav.classList.add("bg-white","shadow");
+nav.classList.remove("text-white");
+}
+else{
+nav.classList.remove("bg-white","shadow");
+}
+});
+</script>
+
+</body>
+</html>

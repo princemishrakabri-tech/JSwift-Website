@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rate Chart | JSwift Express</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<script>
+tailwind.config={
+theme:{
+extend:{
+colors:{
+jswRed:'#d93025',
+jswBlue:'#004B87'
+}
+}
+}
+}
+</script>
+
+</head>
+
+<body class="bg-gray-100 font-sans">
+
+<!-- HEADER -->
+<nav class="bg-white shadow sticky top-0">
+<div class="container mx-auto px-6 py-4 flex justify-between">
+
+<a href="index.html">
+<img src="image/Logo.jpeg" class="h-12">
+</a>
+
+<div class="space-x-6 font-medium">
+<a href="index.html">Home</a>
+<a href="rate-calculator.html">Rate Calculator</a>
+<a href="quote.html"
+class="bg-jswRed text-white px-4 py-2 rounded">
+Get Quote
+</a>
+</div>
+
+</div>
+</nav>
+
+<!-- TITLE -->
+<section class="bg-jswBlue text-white py-12 text-center">
+<h1 class="text-4xl font-bold">
+JSwift Express Rate Chart
+</h1>
+<p class="opacity-90 mt-2">
+GST Included | Updated Pricing Structure
+</p>
+</section>
+
+<!-- RATE TABLE -->
+<section class="container mx-auto px-6 py-12">
+
+<div class="bg-white shadow-lg rounded overflow-x-auto">
+
+<h2 class="text-xl font-bold p-4 bg-gray-100">
+📄 Documents / Parcels (Up to 3 KG)
+</h2>
+
+<table class="w-full text-center border">
+
+<thead class="bg-jswBlue text-white">
+<tr>
+<th class="p-3">Weight</th>
+<th>Local</th>
+<th>Gujarat</th>
+<th>Maharashtra</th>
+<th>Rest of India</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr class="border">
+<td class="p-3">0–100 gms</td>
+<td>₹35</td>
+<td>₹30</td>
+<td>₹30</td>
+<td>₹50</td>
+</tr>
+
+<tr class="border bg-gray-50">
+<td>101–250 gms</td>
+<td>₹35</td>
+<td>₹30</td>
+<td>₹50</td>
+<td>₹60</td>
+</tr>
+
+<tr class="border">
+<td>251–500 gms</td>
+<td>₹35</td>
+<td>₹50</td>
+<td>₹65</td>
+<td>₹80</td>
+</tr>
+
+<tr class="border bg-gray-50">
+<td>501 g – 1 KG</td>
+<td>₹35</td>
+<td>₹50</td>
+<td>₹70</td>
+<td>₹90</td>
+</tr>
+
+<tr class="border">
+<td>Document Big Cover</td>
+<td>₹40</td>
+<td>₹50</td>
+<td>₹70</td>
+<td>₹80</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+<!-- J&K SPECIAL -->
+<div class="bg-white shadow-lg rounded mt-10">
+
+<h2 class="text-xl font-bold p-4 bg-gray-100">
+🏔 Jammu & Kashmir Special Rates
+</h2>
+
+<table class="w-full text-center border">
+
+<tr class="border">
+<td class="p-4">Document (Up to 250 gms)</td>
+<td class="font-bold text-jswRed">₹150</td>
+</tr>
+
+<tr class="border bg-gray-50">
+<td class="p-4">Parcel (Up to 1 KG)</td>
+<td class="font-bold text-jswRed">₹250</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- ABOVE 5KG -->
+<div class="bg-white shadow-lg rounded mt-10">
+
+<h2 class="text-xl font-bold p-4 bg-gray-100">
+📦 Parcels Above 5 KG
+</h2>
+
+<table class="w-full text-center border">
+
+<thead class="bg-jswBlue text-white">
+<tr>
+<th class="p-3">Region</th>
+<th>Rate Per KG</th>
+</tr>
+</thead>
+
+<tr class="border">
+<td>Local Gujarat</td>
+<td>₹30 / KG</td>
+</tr>
+
+<tr class="border bg-gray-50">
+<td>Mumbai</td>
+<td>₹30 / KG</td>
+</tr>
+
+<tr class="border">
+<td>Maharashtra</td>
+<td>₹40 / KG</td>
+</tr>
+
+<tr class="border bg-gray-50">
+<td>Rest of India</td>
+<td>₹50 / KG</td>
+</tr>
+
+<tr class="border">
+<td>Remote Areas</td>
+<td>₹80 / KG</td>
+</tr>
+
+</table>
+
+</div>
+
+</section>
+
+<!-- IMPORTANT NOTE -->
+<section class="container mx-auto px-6 pb-12">
+
+<div class="bg-yellow-100 border-l-4 border-yellow-500 p-6 rounded">
+
+<h3 class="font-bold text-lg mb-2">
+Important Notes
+</h3>
+
+<ul class="list-disc ml-6 space-y-2">
+<li>Rates are GST Inclusive.</li>
+<li>No additional GST will be charged.</li>
+<li>Insurance charges apply separately based on shipment value.</li>
+</ul>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-white text-center py-6">
+
+<p>📍 Ground Floor Shop 2, Anand Vihar Co-Op Society, Godadara, Surat</p>
+
+<p class="mt-2">
+📞 +91 9428338696 | +91 9334264694
+</p>
+
+<p class="mt-2">
+✉ jswiftexpress8696@gmail.com
+</p>
+
+</footer>
+
+</body>
+</html>

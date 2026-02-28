@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Get Quote</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<div class="max-w-3xl mx-auto mt-10 bg-white p-8 shadow rounded">
+
+<h2 class="text-3xl font-bold text-center mb-6">
+Request Shipping Quote
+</h2>
+
+<form action="https://formsubmit.co/princemishrakabri@gmail.com"
+method="POST">
+
+<input type="text" name="Name"
+placeholder="Full Name"
+required
+class="w-full p-3 border mb-4 rounded">
+
+<input type="text" name="Phone"
+placeholder="Phone Number"
+required
+class="w-full p-3 border mb-4 rounded">
+
+<input type="email" name="Email"
+placeholder="Email ID"
+required
+class="w-full p-3 border mb-4 rounded">
+
+<textarea name="Address"
+placeholder="Address"
+required
+class="w-full p-3 border mb-4 rounded"></textarea>
+
+<textarea name="Shipment Details"
+placeholder="Shipment Details / Quote"
+required
+class="w-full p-3 border mb-4 rounded"></textarea>
+
+<!-- Disable captcha -->
+<input type="hidden" name="_captcha" value="false">
+
+<!-- Redirect after submit -->
+<input type="hidden" name="_next"
+value="index.html">
+
+<button
+class="w-full bg-blue-900 text-white py-3 rounded font-bold">
+Submit Quote
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
